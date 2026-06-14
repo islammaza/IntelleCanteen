@@ -1,0 +1,38 @@
+# Development Requirements
+
+This file contains additional dependencies for development only.
+
+-r requirements.txt
+
+# Testing
+pytest-xdist==3.5.0    # Parallel test execution
+pytest-timeout==2.2.0  # Test timeouts
+pytest-mock==3.12.0    # Mocking utilities
+faker==21.0.0          # Fake data generation
+
+# Code Quality
+autopep8==2.0.4        # PEP 8 formatter
+pylint-flask==0.5      # Flask linter
+bandit==1.7.5          # Security linter
+safety==2.3.5          # Dependency vulnerability scanner
+
+# Profiling
+cProfile               # Built-in profiler
+py-spy==0.3.14         # Sampling profiler
+scalene==1.5.47        # CPU+memory profiler
+
+# Documentation
+pdoc==13.2.1           # Auto documentation
+pydoc-markdown==4.8.2  # Markdown docs
+
+# Development Tools
+ipython==8.17.2        # Enhanced Python shell
+ipdb==0.13.13          # IPython debugger
+rich==13.7.0           # Rich terminal output
+click==8.1.7           # CLI framework
+
+# Notebooks
+notebook==7.0.6
+jupyterlab-git==0.50.0
+jupyterlab-system-monitor==0.8.0
+jupyter-contrib-nbextensions==0.7.0

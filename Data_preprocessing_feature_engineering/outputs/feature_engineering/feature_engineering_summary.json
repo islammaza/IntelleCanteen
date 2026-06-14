@@ -1,0 +1,33 @@
+{
+  "input_path": "outputs\\second_stage_preprocessing\\intelli_canteen_feature_engineering_input.csv",
+  "schema_path": "outputs\\second_stage_preprocessing\\feature_schema_final.json",
+  "input_shape": [
+    750717,
+    243
+  ],
+  "output_shape": [
+    750717,
+    304
+  ],
+  "date_range": [
+    "2023-12-12 00:00:00",
+    "2026-04-10 00:00:00"
+  ],
+  "n_canteens": 534,
+  "meal_types": [
+    "breakfast",
+    "dinner",
+    "lunch"
+  ],
+  "n_lag_features": 5,
+  "n_rolling_features": 10,
+  "n_trend_features": 4,
+  "n_missing_flags": 19,
+  "outputs": {
+    "full": "outputs\\feature_engineering\\intelli_canteen_feature_engineered_full.csv",
+    "train": "outputs\\feature_engineering\\train_feature_engineered.csv",
+    "validation": "outputs\\feature_engineering\\validation_feature_engineered.csv",
+    "test": "outputs\\feature_engineering\\test_feature_engineered.csv",
+    "schema_with_lags": "outputs\\feature_engineering\\feature_schema_with_lags.json"
+  }
+}

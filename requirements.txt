@@ -1,0 +1,96 @@
+# Requirements
+
+Python package dependencies for IntelliCanteen.
+
+## Core Data Science
+
+pandas==2.0.3          # Data manipulation
+numpy==1.24.3          # Numerical computing
+scikit-learn==1.3.0    # Machine learning utilities
+
+## Machine Learning
+
+lightgbm==4.0.0        # Gradient boosting framework
+xgboost==2.0.0         # Alternative boosting (optional)
+
+## API & Web
+
+fastapi==0.104.1       # API framework
+uvicorn==0.24.0        # ASGI server
+pydantic==2.5.0        # Data validation
+python-multipart==0.0.6
+
+## Data Fetching
+
+requests==2.31.0       # HTTP client
+aiohttp==3.9.0         # Async HTTP
+httpx==0.25.0          # Modern HTTP client
+
+## Utilities
+
+python-dotenv==1.0.0   # Environment variables
+pyyaml==6.0.1          # YAML configuration
+python-dateutil==2.8.2 # Date utilities
+pytz==2023.3           # Timezone support
+tqdm==4.66.1           # Progress bars
+
+## Jupyter & Notebooks
+
+jupyter==1.0.0         # Jupyter environment
+jupyterlab==4.0.9      # JupyterLab
+ipython==8.17.2        # IPython kernel
+ipywidgets==8.1.1      # Interactive widgets
+plotly==5.17.0         # Interactive plotting
+matplotlib==3.8.2      # Static plotting
+seaborn==0.13.0        # Statistical plotting
+
+## Databases (Optional)
+
+sqlalchemy==2.0.23     # ORM
+psycopg2-binary==2.9.9 # PostgreSQL adapter
+pymongo==4.6.0         # MongoDB driver (optional)
+
+## Testing
+
+pytest==7.4.3          # Testing framework
+pytest-cov==4.1.0      # Coverage reporting
+pytest-asyncio==0.21.1 # Async test support
+hypothesis==6.88.0     # Property-based testing
+
+## Code Quality
+
+black==23.12.0         # Code formatter
+flake8==6.1.0          # Linter
+pylint==3.0.3          # Advanced linter
+mypy==1.7.1            # Type checker
+isort==5.13.2          # Import sorting
+pre-commit==3.5.0      # Pre-commit hooks
+
+## Development
+
+ipdb==0.13.13          # Debugger
+notebook==7.0.6        # Jupyter notebooks
+line-profiler==4.1.1   # Performance profiling
+memory-profiler==0.61.0
+
+## Documentation
+
+sphinx==7.2.6          # Documentation generator
+sphinx-rtd-theme==2.0.0
+mkdocs==1.5.3          # Markdown documentation
+
+## Monitoring & Logging
+
+python-json-logger==2.0.7  # JSON logging
+structlog==23.3.0          # Structured logging
+
+## Cloud & Deployment
+
+boto3==1.34.10         # AWS SDK
+python-jose==3.3.0     # JWT tokens
+passlib==1.7.4         # Password hashing
+bcrypt==4.1.1          # Password security
+
+## Version Control
+
+gitpython==3.1.40      # Git operations

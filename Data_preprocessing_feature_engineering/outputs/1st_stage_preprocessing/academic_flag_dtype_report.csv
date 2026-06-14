@@ -1,0 +1,13 @@
+flag,dtype_after
+is_holiday,Int64
+is_religion_holiday,Int64
+is_national_holiday,Int64
+is_international_holiday,Int64
+is_day_off,Int64
+is_vacation,Int64
+is_ramadan,Int64
+is_exam_period,Int64
+is_midterm_period,Int64
+is_final_period,Int64
+is_week_before_ramadan,Int64
+is_semester_start,Int64

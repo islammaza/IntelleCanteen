@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "meals": {
+    "lunch": {
+      "default": {
+        "tuned_on_horizon": 1,
+        "val_mae": 66.8529,
+        "params": {
+          "num_leaves": 95,
+          "learning_rate": 0.03,
+          "min_child_samples": 20,
+          "feature_fraction": 0.7,
+          "bagging_fraction": 1.0,
+          "bagging_freq": 3,
+          "reg_alpha": 0.1,
+          "reg_lambda": 1.0
+        },
+        "reuse_for_horizons": "1-6"
+      }
+    }
+  }
+}

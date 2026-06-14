@@ -1,0 +1,7 @@
+canteen_id,meal_type,lag_col,days,n_compared,mismatch_rate
+152__ANON_8a9be0f6ceea,lunch,lag_7d,7,646,0.0
+152__ANON_8a9be0f6ceea,lunch,lag_1d,1,666,0.0
+152__ANON_8a9be0f6ceea,dinner,lag_7d,7,646,0.0
+152__ANON_8a9be0f6ceea,dinner,lag_1d,1,666,0.0
+152__ANON_8a9be0f6ceea,breakfast,lag_7d,7,646,0.0
+152__ANON_8a9be0f6ceea,breakfast,lag_1d,1,666,0.0

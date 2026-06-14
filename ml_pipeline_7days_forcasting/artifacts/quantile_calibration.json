@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "pipeline": "legacy",
+  "apply_open_gate": false,
+  "fitted_on": "validation",
+  "val_start": "2025-10-01",
+  "test_start": "2026-01-01",
+  "targets": {
+    "coverage_q10_q90_pct": 80.0,
+    "actual_le_q90_pct": 90.0
+  },
+  "meals": {
+    "breakfast": {
+      "h1": {
+        "shift_q10": -0.12988928472731145,
+        "shift_q90": 8.964889003925652,
+        "n_val": 36601,
+        "val_coverage_pct": 80.55,
+        "val_actual_le_q90_pct": 90.0
+      },
+      "h2": {
+        "shift_q10": -0.22813032117796356,
+        "shift_q90": 10.538679963695946,
+        "n_val": 35359,
+        "val_coverage_pct": 80.44,
+        "val_actual_le_q90_pct": 90.0
+      },
+      "h3": {
+        "shift_q10": -0.24454078646595556,
+        "shift_q90": 13.04833748280174,
+        "n_val": 35066,
+        "val_coverage_pct": 80.5,
+        "val_actual_le_q90_pct": 90.0
+      },
+      "h4": {
+        "shift_q10": -0.5251590387653882,
+        "shift_q90": 14.989017236713613,
+        "n_val": 34609,
+        "val_coverage_pct": 80.25,
+        "val_actual_le_q90_pct": 90.01
+      },
+      "h5": {
+        "shift_q10": -1.111602184623788,
+        "shift_q90": 16.598501312688025,
+        "n_val": 33977,
+        "val_coverage_pct": 80.07,
+        "val_actual_le_q90_pct": 90.01
+      },
+      "h6": {
+        "shift_q10": -0.18744956553086412,
+        "shift_q90": 11.2586167268383,
+        "n_val": 34122,
+        "val_coverage_pct": 80.22,
+        "val_actual_le_q90_pct": 90.0
+      },
+      "h7": {
+        "shift_q10": -1.3696976498299456,
+        "shift_q90": 13.923907343130114,
+        "n_val": 34558,
+        "val_coverage_pct": 80.09,
+        "val_actual_le_q90_pct": 90.02
+      }
+    },
+    "lunch": {
+      "h1": {
+        "shift_q10": -15.137238891115567,
+        "shift_q90": 31.91618948752758,
+        "n_val": 36601,
+        "val_coverage_pct": 82.02,
+        "val_actual_le_q90_pct": 92.01
+      },
+      "h2": {
+        "shift_q10": -17.057666456982385,
+        "shift_q90": 35.162636376711866,
+        "n_val": 35359,
+        "val_coverage_pct": 82.02,
+        "val_actual_le_q90_pct": 92.02
+      },
+      "h3": {
+        "shift_q10": -15.017842726939207,
+        "shift_q90": 41.587222497144275,
+        "n_val": 35066,
+        "val_coverage_pct": 82.04,
+        "val_actual_le_q90_pct": 92.01
+      },
+      "h4": {
+        "shift_q10": -16.36524140449986,
+        "shift_q90": 39.04453051471271,
+        "n_val": 34609,
+        "val_coverage_pct": 82.05,
+        "val_actual_le_q90_pct": 92.01
+      },
+      "h5": {
+        "shift_q10": -18.82339994444456,
+        "shift_q90": 39.67864973228277,
+        "n_val": 33977,
+        "val_coverage_pct": 82.02,
+        "val_actual_le_q90_pct": 92.0
+      },
+      "h6": {
+        "shift_q10": -16.43763343688965,
+        "shift_q90": 29.292648895311384,
+        "n_val": 34122,
+        "val_coverage_pct": 82.01,
+        "val_actual_le_q90_pct": 92.01
+      },
+      "h7": {
+        "shift_q10": -19.66833518297946,
+        "shift_q90": 37.9317879493157,
+        "n_val": 34558,
+        "val_coverage_pct": 82.03,
+        "val_actual_le_q90_pct": 92.02
+      }
+    },
+    "dinner": {
+      "h1": {
+        "shift_q10": -4.718889053301237,
+        "shift_q90": 35.50200347925869,
+        "n_val": 36601,
+        "val_coverage_pct": 84.22,
+        "val_actual_le_q90_pct": 94.01
+      },
+      "h2": {
+        "shift_q10": -6.562636131723004,
+        "shift_q90": 42.35184554854149,
+        "n_val": 35359,
+        "val_coverage_pct": 84.2,
+        "val_actual_le_q90_pct": 94.02
+      },
+      "h3": {
+        "shift_q10": -5.214933561814949,
+        "shift_q90": 46.480014280840166,
+        "n_val": 35066,
+        "val_coverage_pct": 84.22,
+        "val_actual_le_q90_pct": 94.01
+      },
+      "h4": {
+        "shift_q10": -6.3906113304167596,
+        "shift_q90": 49.681323486702475,
+        "n_val": 34609,
+        "val_coverage_pct": 84.2,
+        "val_actual_le_q90_pct": 94.01
+      },
+      "h5": {
+        "shift_q10": -9.977176137483214,
+        "shift_q90": 43.59976209456545,
+        "n_val": 33977,
+        "val_coverage_pct": 84.09,
+        "val_actual_le_q90_pct": 94.01
+      },
+      "h6": {
+        "shift_q10": -6.451295270066148,
+        "shift_q90": 30.734806307245243,
+        "n_val": 34122,
+        "val_coverage_pct": 84.04,
+        "val_actual_le_q90_pct": 94.01
+      },
+      "h7": {
+        "shift_q10": -11.487858510333966,
+        "shift_q90": 32.98541175484827,
+        "n_val": 34558,
+        "val_coverage_pct": 84.05,
+        "val_actual_le_q90_pct": 94.01
+      }
+    }
+  }
+}

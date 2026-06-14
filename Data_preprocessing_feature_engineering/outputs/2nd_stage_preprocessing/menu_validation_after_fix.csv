@@ -1,0 +1,9 @@
+category,rows_present,rows_absent,item_missing_errors,quantity_missing_flags,unit_missing_flags,mismatch_flags,unknown_unit_count_total,quantity_parse_error_count_total,quantity_sum_min,quantity_sum_mean,quantity_sum_max
+bread,381049,369668,0,0,0,0,0,0,0.0,0.7725716281901169,78.125
+protein,372840,377877,0,0,0,0,0,0,0.0,70.79863908325862,1600.0
+main_dish,330963,419754,0,0,0,0,0,0,0.0,87.1629245552363,2400.0
+side_dish,327079,423638,0,0,0,0,0,0,0.0,66.36321687577787,800.0
+soup,105277,645440,0,0,0,0,0,0,0.0,24.693077306983408,960.0
+dessert,461923,288794,0,0,0,0,0,0,0.0,59.16537297676754,1500.0
+drink,503058,247659,0,0,0,0,0,0,0.0,228.25639198703814,3000.0
+spread,105563,645154,0,0,0,0,0,0,0.0,4.412099144329133,455.75

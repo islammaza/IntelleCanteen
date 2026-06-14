@@ -1,0 +1,100 @@
+{
+  "meal": "breakfast",
+  "split": "test",
+  "open_threshold_q50": 0.5,
+  "horizons": {
+    "h1": {
+      "horizon": 1,
+      "n": 36066,
+      "n_actual_open": 21163,
+      "n_actual_closed": 14903,
+      "accuracy_open": 0.8039,
+      "f1_open": 0.8568,
+      "precision_open": 0.7499,
+      "recall_open": 0.9992,
+      "mae_all_days": 25.5589,
+      "mae_open_days_only": 38.1993,
+      "mae_closed_days_only": 7.6089
+    },
+    "h2": {
+      "horizon": 2,
+      "n": 34684,
+      "n_actual_open": 20459,
+      "n_actual_closed": 14225,
+      "accuracy_open": 0.7691,
+      "f1_open": 0.8362,
+      "precision_open": 0.7188,
+      "recall_open": 0.9994,
+      "mae_all_days": 29.1769,
+      "mae_open_days_only": 42.9546,
+      "mae_closed_days_only": 9.3613
+    },
+    "h3": {
+      "horizon": 3,
+      "n": 33672,
+      "n_actual_open": 19662,
+      "n_actual_closed": 14010,
+      "accuracy_open": 0.7718,
+      "f1_open": 0.8365,
+      "precision_open": 0.7191,
+      "recall_open": 0.9997,
+      "mae_all_days": 29.7642,
+      "mae_open_days_only": 44.0031,
+      "mae_closed_days_only": 9.7811
+    },
+    "h4": {
+      "horizon": 4,
+      "n": 32686,
+      "n_actual_open": 18863,
+      "n_actual_closed": 13823,
+      "accuracy_open": 0.697,
+      "f1_open": 0.7919,
+      "precision_open": 0.6558,
+      "recall_open": 0.9993,
+      "mae_all_days": 30.2384,
+      "mae_open_days_only": 44.2647,
+      "mae_closed_days_only": 11.098
+    },
+    "h5": {
+      "horizon": 5,
+      "n": 31741,
+      "n_actual_open": 18072,
+      "n_actual_closed": 13669,
+      "accuracy_open": 0.723,
+      "f1_open": 0.8042,
+      "precision_open": 0.6729,
+      "recall_open": 0.9993,
+      "mae_all_days": 29.0747,
+      "mae_open_days_only": 43.4468,
+      "mae_closed_days_only": 10.0732
+    },
+    "h6": {
+      "horizon": 6,
+      "n": 31280,
+      "n_actual_open": 17295,
+      "n_actual_closed": 13985,
+      "accuracy_open": 0.7452,
+      "f1_open": 0.8126,
+      "precision_open": 0.6848,
+      "recall_open": 0.9989,
+      "mae_all_days": 28.2072,
+      "mae_open_days_only": 43.5793,
+      "mae_closed_days_only": 9.1969
+    },
+    "h7": {
+      "horizon": 7,
+      "n": 30945,
+      "n_actual_open": 16565,
+      "n_actual_closed": 14380,
+      "accuracy_open": 0.7097,
+      "f1_open": 0.7865,
+      "precision_open": 0.6487,
+      "recall_open": 0.9986,
+      "mae_all_days": 28.2117,
+      "mae_open_days_only": 44.9195,
+      "mae_closed_days_only": 8.9653
+    }
+  },
+  "mean_f1_open": 0.8178,
+  "mean_mae_open_days": 43.0525
+}

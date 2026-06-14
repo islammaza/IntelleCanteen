@@ -1,0 +1,9 @@
+category,items_col,items_exists,quantities_col,quantities_exists,units_col,units_exists,count_col,count_exists
+bread,bread_items_ar,True,bread_quantities,True,bread_units,True,n_bread_items,True
+protein,protein_items_ar,True,protein_quantities,True,protein_units,True,n_protein_items,True
+main_dish,main_dish_items_ar,True,main_dish_quantities,True,main_dish_units,True,n_main_dish_items,True
+side_dish,side_dish_items_ar,True,side_dish_quantities,True,side_dish_units,True,n_side_dish_items,True
+soup,soup_items_ar,True,soup_quantities,True,soup_units,True,n_soup_items,True
+dessert,dessert_items_ar,True,dessert_quantities,True,dessert_units,True,n_dessert_items,True
+drink,drink_items_ar,True,drink_quantities,True,drink_units,True,n_drink_items,True
+spread,spread_items_ar,True,spread_quantities,True,spread_units,True,n_spread_items,True

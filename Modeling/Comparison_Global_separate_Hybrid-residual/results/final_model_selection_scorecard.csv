@@ -1,0 +1,4 @@
+approach,best_model,validation_MAE,test_MAE,test_improvement_percent,relative_gap_percent,validation_MAE_rank,test_MAE_rank,lag7_improvement_rank,generalization_gap_rank,deployment_complexity_rank,final_score
+Hybrid residual model,lightgbm_residual,33.710776199992374,42.67068375663886,54.24047991435169,26.578763726741215,1.0,1.0,1.0,2.0,2,7.0
+Separate meal-type direct models,lightgbm_separate_meal,36.59383676645603,44.66757436753685,52.09903881302383,22.0631076555538,2.0,2.0,2.0,1.0,2,9.0
+Global direct model,catboost_global,36.604430846799644,46.689497355241826,49.93075329655083,27.551491104044658,3.0,3.0,3.0,3.0,1,13.0

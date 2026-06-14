@@ -1,0 +1,16 @@
+# Processed data files (too large for GitHub — shared via Google Drive)
+# *.csv
+
+# Ignore the top-level data folder
+Data/
+
+# Keep raw data (already pushed in initial commit)
+# Data/*.xlsx are already tracked
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ML model artifacts
+# ml_pipeline_7days_forcasting/artifacts/models/

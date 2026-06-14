@@ -1,0 +1,15 @@
+column,missing_count,missing_pct
+academic_event_name,0,0.0
+academic_pressure_level,0,0.0
+is_holiday,0,0.0
+is_religion_holiday,0,0.0
+is_national_holiday,0,0.0
+is_international_holiday,0,0.0
+is_day_off,0,0.0
+is_vacation,0,0.0
+is_ramadan,0,0.0
+is_exam_period,0,0.0
+is_midterm_period,0,0.0
+is_final_period,0,0.0
+is_week_before_ramadan,0,0.0
+is_semester_start,0,0.0

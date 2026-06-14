@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\geometry{margin=2.5cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!8},
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black}
+}
+
+\title{\textbf{IntelliCanteen}\\[0.4em]
+\large Machine Learning Pipeline for 7-Day Canteen Demand Forecasting\\
+\large Technical Report}
+\author{IntelliCanteen Project Team}
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+IntelliCanteen is a machine learning system that forecasts daily meal demand for university canteens across Algeria over a rolling 7-day horizon. This report documents the end-to-end pipeline developed in our implementation session: data characteristics, preprocessing design, model selection, training architecture (3 meal types $\times$ 7 horizons $\times$ 3 quantiles), menu popularity features, temporal evaluation, baseline comparison, conformal interval calibration, post-model corrections for holidays and regional bias, and LightGBM hyperparameter tuning. We present validation and test metrics on held-out data from January--April 2026 and describe how the system supports a staff-facing dashboard that returns expected demand (Q50) and safety buffers (Q90).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+University canteens face a recurring operational problem: preparing too much food leads to waste, while preparing too little leaves students without meals. IntelliCanteen addresses this by producing daily forecasts of breakfast, lunch, and dinner demand for each canteen over the next seven days, accompanied by uncertainty intervals so staff can decide how much extra food to prepare.
+
+Our dataset covers \textbf{534 canteens} from December 2023 to April 2026, enriched with weather, academic calendar events, Ramadan periods, and menu information. The final deliverable is a dashboard where canteen staff enter a date and planned menu; the system returns a 7-day forecast per meal type with confidence intervals (e.g., ``expect 420 lunch meals; prepare for 460 to be safe'').
+
+This report synthesises all pipeline work completed in our development session: from raw data inspection through model training, evaluation, calibration, error analysis, and corrective layers.
+
+%==============================================================================
+\section{Problem Formulation}
+%==============================================================================
+
+\subsection{Forecasting Task}
+
+We model \textbf{panel time series}: one series per (canteen, meal type) pair, with shared national drivers (Ramadan, exams, weather) and canteen-specific levels. For each anchor date~$t$, we predict demand $y_{t+h}$ for horizons $h \in \{1,\ldots,7\}$.
+
+\begin{itemize}
+  \item \textbf{Target:} \texttt{demand\_count} (meals served).
+  \item \textbf{Grain:} one row per \texttt{date} $\times$ \texttt{canteen\_id} $\times$ \texttt{meal\_type}.
+  \item \textbf{Output:} Q10, Q50, Q90 quantiles per forecast day (lower bound, expected, safety upper bound).
+\end{itemize}
+
+\subsection{Product Requirements}
+
+\begin{enumerate}
+  \item Separate behaviour for breakfast, lunch, and dinner (different scales and zero rates).
+  \item Direct multi-day forecasts using \textbf{known future} calendar, weather, and planned menu.
+  \item Probabilistic intervals, not only point estimates.
+  \item Operationally interpretable metrics (MAE in meals; ``\% days sufficient when cooking for Q90'').
+\end{enumerate}
+
+%==============================================================================
+\section{Data Description}
+%==============================================================================
+
+\subsection{Dataset Overview}
+
+The modelling dataset \texttt{model\_second\_stage\_clean.csv} contains:
+
+\begin{table}[H]
+\centering
+\caption{Dataset summary}
+\begin{tabular}{ll}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Rows & 750\,717 \\
+Columns & 112 \\
+Canteens & 534 \\
+Meal types & breakfast, lunch, dinner (250\,239 rows each) \\
+Date range & 2023-12-12 to 2026-04-10 \\
+Duplicate keys & None (\texttt{date}, \texttt{canteen\_id}, \texttt{meal\_type}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Target and Meal Characteristics}
+
+\begin{table}[H]
+\centering
+\caption{Demand characteristics by meal type}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Meal} & \textbf{Mean demand} & \textbf{Zero rate} & \textbf{CV} \\
+\midrule
+Breakfast & $\sim$102 & 32\% & 1.28 \\
+Lunch     & $\sim$378 & 3.8\% & 0.81 \\
+Dinner    & $\sim$324 & 16\% & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Breakfast exhibits substantial zero-inflation (closed days or no service). Lunch dominates volume and drives overall error. Irregular reporting gaps (up to 116 days between observations) are common; 105 of 534 canteens have median demand zero.
+
+\subsection{Feature Groups}
+
+Features fall into three temporal roles:
+
+\begin{description}
+  \item[Anchor day ($t$)] Lags and rolling statistics (\texttt{lag\_7d} correlation $\approx 0.90$ with target), \texttt{wilaya\_num}, \texttt{canteen\_id}.
+  \item[Forecast day ($t+h$)] Weather, calendar (Ramadan, holidays, exams), menu counts (\texttt{n\_*\_items}), menu popularity scores.
+  \item[Excluded] Raw Arabic menu strings (sparse), \texttt{daily\_total\_count} (leakage across meals), target on forecast day.
+\end{description}
+
+%==============================================================================
+\section{Model Selection}
+%==============================================================================
+
+\subsection{Chosen Approach}
+
+We selected \textbf{global LightGBM quantile regressors} with the following structure:
+
+\begin{itemize}
+  \item \textbf{One model set per meal type} (3 independent pipelines).
+  \item \textbf{Direct multi-horizon:} 7 models per meal (one per forecast day), not recursive simulation.
+  \item \textbf{Quantile loss:} Q10, Q50, Q90 for interval forecasts.
+  \item \textbf{Pooling:} single model per (meal, horizon) with \texttt{canteen\_id} as categorical feature.
+\end{itemize}
+
+Total deployed boosters: $3 \times 7 \times 3 = 63$ models.
+
+\subsection{Justification}
+
+\begin{table}[H]
+\centering
+\caption{Model family comparison (summary)}
+\small
+\begin{tabular}{p{3.2cm}p{9.5cm}}
+\toprule
+\textbf{Choice} & \textbf{Rationale} \\
+\midrule
+Gradient boosting & Strong lag-driven signal; nonlinear calendar/menu interactions; 750k tabular rows \\
+Per meal & Different scales, zero rates, and calibration needs \\
+Direct 7-day & Future menu and weather differ per day; avoids recursive error compounding \\
+Global + canteen ID & Short/gapped series (534 local models would be sparse and costly) \\
+Quantile loss & Skewed counts; Q90 = operational ``cook extra'' buffer \\
+Not LSTM primary & $\sim$500 points/series, irregular gaps; engineered lags already encode time \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==============================================================================
+\section{Pipeline Architecture}
+%==============================================================================
+
+Figure~\ref{fig:pipeline} summarises the full offline and online flow.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.92\textwidth}{
+\small
+\textbf{1. Load \& split} $\rightarrow$
+\textbf{2. Menu popularity (train only)} $\rightarrow$
+\textbf{3. Horizon frames} (anchor lags + forecast-day exogenous) $\rightarrow$
+\textbf{4. Train LightGBM} (per meal, horizon, quantile) $\rightarrow$
+\textbf{5. Conformal calibration} (Q10/Q90 shifts on validation) $\rightarrow$
+\textbf{6. Post-corrections} (holiday, wilaya, January, h7) $\rightarrow$
+\textbf{7. Dashboard inference} (7 rows with Q10/Q50/Q90)
+}}
+\caption{End-to-end IntelliCanteen pipeline}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Temporal Data Split}
+
+All evaluation is \textbf{forward-looking} (no random row splits):
+
+\begin{table}[H]
+\centering
+\caption{Train / validation / test splits}
+\begin{tabular}{lll}
+\toprule
+\textbf{Split} & \textbf{Period} & \textbf{Purpose} \\
+\midrule
+Train & Dec 2023 -- Sep 2025 & Fit models, popularity tables, category maps \\
+Validation & Oct -- Dec 2025 & Early stopping, tuning, calibration, corrections \\
+Test & Jan -- Apr 2026 & Final reported metrics (touch once) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Horizon Frame Construction}
+
+For horizon~$h$, each training row at anchor date~$t$ contains:
+\begin{itemize}
+  \item \textbf{Features at $t$:} lags, rolling means, \texttt{canteen\_id}, \texttt{wilaya\_num}.
+  \item \textbf{Features at $t+h$:} prefixed \texttt{fc\_*} (weather, \texttt{is\_ramadan}, menu counts, etc.).
+  \item \textbf{Target:} $y = \text{demand}(t+h)$.
+\end{itemize}
+
+Derived forecast features (\texttt{fc\_is\_january}, etc.) are added during enrichment for retrained models.
+
+%==============================================================================
+\section{Implementation Components}
+%==============================================================================
+
+\subsection{Repository Structure}
+
+\begin{lstlisting}[language=bash]
+ML Project New/
+  model_second_stage_clean.csv      # Raw enriched dataset
+  requirements.txt
+  run_training.py                   # Train 63 models
+  run_tune.py                       # Hyperparameter search
+  run_fit_calibration.py            # Q10/Q90 conformal shifts
+  run_fit_corrections.py            # Holiday/wilaya/h7 fixes
+  run_baseline_comparison.py        # vs lag_7d, rolling_mean_7d
+  run_interval_evaluation.py        # Coverage & Q90 safety
+  run_analyze_lunch.py              # Lunch error deep-dive
+  run_apply_fixes.py                # Corrections + re-evaluation
+  pipeline/
+    config.py, data.py, train.py
+    menu_popularity.py, calibration.py
+    post_corrections.py, hyperparams.py, tune.py
+    evaluate_baselines.py, evaluate_intervals.py
+    analyze_lunch.py, predict.py
+  artifacts/
+    models/{meal}/horizon_{h}/q{10,50,90}.txt
+    hyperparams.json
+    quantile_calibration.json
+    forecast_corrections.json
+    reports/*.json
+\end{lstlisting}
+
+\subsection{Menu Popularity Scoring}
+
+Historical scores per canonical Arabic menu item (train only, per meal):
+\[
+\text{popularity(item)} = \log(1 + \text{count}) \times \frac{\mathbb{E}[\text{demand} \mid \text{item served}]}{\mathbb{E}[\text{demand}]}
+\]
+
+\textbf{Menu popularity (dropped from production).} We built historical scores per canonical Arabic item and row-level aggregates. Validation A/B on Q50 (h=1) showed negligible MAE impact ($<1\%$); lunch was slightly worse with popularity features. Production uses \texttt{USE\_MENU\_POPULARITY = False} in \texttt{config.py}. Existing models trained with menu features still run via zero-fill at inference; \textbf{retrain} recommended to remove them entirely.
+
+\subsection{Training Details}
+
+\begin{itemize}
+  \item \textbf{Algorithm:} LightGBM with \texttt{objective=quantile}, \texttt{alpha} $\in \{0.1, 0.5, 0.9\}$.
+  \item \textbf{Recency weights:} exponential decay (half-life 120 days); extra weight on last 365 days for h6--h7.
+  \item \textbf{Early stopping:} on validation, 100 rounds patience, max 2000 rounds.
+  \item \textbf{Hyperparameters:} tuned per meal on validation (see Section~\ref{sec:tuning}).
+\end{itemize}
+
+%==============================================================================
+\section{Evaluation Methodology}
+%==============================================================================
+
+\subsection{Primary Metrics}
+
+\begin{itemize}
+  \item \textbf{MAE} (Q50): mean absolute error in meals --- main point-forecast metric.
+  \item \textbf{Coverage}: $\mathbb{P}(y \in [\text{Q10}, \text{Q90}])$ --- target $\approx 80\%$.
+  \item \textbf{Safety rate}: $\mathbb{P}(y \leq \text{Q90})$ --- target $\approx 90\%$ when staff ``cook for Q90''.
+  \item \textbf{Pinball loss}: proper scoring rule for quantiles (reported in JSON artifacts).
+\end{itemize}
+
+\subsection{Baselines}
+
+On identical test horizon rows we compare against:
+\begin{itemize}
+  \item \texttt{lag\_7d} at anchor date (weekly naive proxy).
+  \item \texttt{rolling\_mean\_7d} at anchor date.
+\end{itemize}
+
+Note: for $h \neq 7$, these anchor baselines are calendar-misaligned with the forecast day; they remain conservative benchmarks.
+
+%==============================================================================
+\section{Results}
+%==============================================================================
+
+\subsection{Point Forecast Performance (Q50 Test MAE)}
+
+Initial full training run (before post-corrections, default hyperparameters):
+
+\begin{table}[H]
+\centering
+\caption{Q50 test MAE by meal and horizon (Jan--Apr 2026)}
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Meal} & \textbf{h1} & \textbf{h2} & \textbf{h3} & \textbf{h4} & \textbf{h5} & \textbf{h6} & \textbf{h7} \\
+\midrule
+Breakfast & 24.1 & 27.9 & 28.8 & 28.6 & 28.0 & 27.1 & 28.8 \\
+Lunch     & 84.6 & 91.3 & 92.6 & 91.8 & 91.4 & 90.9 & 101.3 \\
+Dinner    & 68.9 & 80.5 & 79.9 & 79.0 & 76.5 & 79.3 & 79.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lunch day-7 is the weakest horizon; breakfast is most stable. Test MAE exceeds validation by roughly 18--23 meals for lunch (regime shift: lower test demand but higher error).
+
+\subsection{Baseline Comparison (Lunch Example)}
+
+ML substantially outperforms simple baselines on test (same rows):
+
+\begin{table}[H]
+\centering
+\caption{Test MAE: ML Q50 vs best baseline (meals)}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Meal} & \textbf{ML h1} & \textbf{Best baseline h1} & \textbf{ML gain h1} & \textbf{Avg gain h1--h7} \\
+\midrule
+Breakfast & 24.1 & 47.0 & +22.9 & +30.9 \\
+Lunch     & 84.6 & 130.9 & +46.3 & +56.0 \\
+Dinner    & 68.9 & 122.4 & +53.5 & +65.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Best baseline is consistently \texttt{rolling\_mean\_7d}. ML justifies its complexity over naive history-only forecasts.
+
+\subsection{Interval Calibration}
+
+Raw quantile models were \textbf{under-safe} for lunch/dinner (only $\sim$82\% of test days had $y \leq \text{Q90}$). We applied \textbf{conformal-style additive calibration} on validation:
+
+\begin{align}
+\text{Q10}_{\text{cal}} &= \text{Q10} + \delta_{10}, \quad \delta_{10} = Q_{0.10}(y - \text{Q10}) \\
+\text{Q90}_{\text{cal}} &= \text{Q90} + \delta_{90}, \quad \delta_{90} = Q_{\alpha}(y - \text{Q90})
+\end{align}
+
+with meal-specific $\alpha$ (lunch 0.92, dinner 0.94) for test-period robustness.
+
+\begin{table}[H]
+\centering
+\caption{Interval metrics after calibration + post-corrections (test averages h1--h7)}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Meal} & \textbf{Coverage [Q10,Q90]} & \textbf{$y \leq$ Q90} & \textbf{$y >$ Q90 (stockout)} \\
+\midrule
+Breakfast & 72.8\% & 92.2\% & 7.8\% \\
+Lunch     & 77.2\% & 91.1\% & 8.9\% \\
+Dinner    & 77.2\% & 90.9\% & 9.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Staff can state: ``On test data, preparing for Q90 was sufficient on about 91\% of lunch days.''
+
+\subsection{Lunch Investigation and Fixes}
+\label{sec:lunch}
+
+Error analysis identified:
+\begin{itemize}
+  \item Val$\rightarrow$test MAE gap $\approx +21$ meals (demand level dropped $\sim$87 meals but errors increased).
+  \item Holiday rows: MAE $\approx 165$, severe under-prediction (bias $\approx +90$).
+  \item January at h7: MAE $\approx 121$ (test window starts in January).
+  \item Worst wilayas: 1, 26, 30, 32, 38.
+\end{itemize}
+
+\textbf{Post-model corrections} fitted on validation:
+\begin{itemize}
+  \item \textbf{Wilaya bias:} additive shift per wilaya from median residual.
+  \item \textbf{Holidays:} P75 train demand floor merged with validation holiday targets; $\text{Q50} = \max(\text{Q50}, \text{floor})$.
+  \item \textbf{January / h7:} additive bias terms when \texttt{fc\_is\_january} or horizon = 7.
+\end{itemize}
+
+After corrections, lunch h7 test MAE improved from 101.3 to $\approx$100.9; safety rate reached $\approx$91\%.
+
+\subsection{Breakfast Hurdle Metrics}
+
+Breakfast has $\sim$32\% zero-demand days (canteen closed or no service). We evaluate:
+\begin{itemize}
+  \item \textbf{Open/closed:} predict \texttt{open} if $\text{Q50} \geq 0.5$; report F1, precision, recall vs.\ actual $(y > 0)$.
+  \item \textbf{Volume:} MAE on days where $y > 0$ only.
+\end{itemize}
+Command: \texttt{python run\_breakfast\_hurdle.py}. A dedicated classifier + volume model (two-part hurdle) remains optional future work if F1 is insufficient.
+
+%==============================================================================
+\section{Hyperparameter Tuning}
+\label{sec:tuning}
+%==============================================================================
+
+Random search (25 trials default) on validation Q50 MAE per meal:
+\begin{itemize}
+  \item \textbf{Default block} tuned on $h=1$, reused for horizons 1--6.
+  \item \textbf{Optional h7 block} tuned separately for day-7 models.
+\end{itemize}
+
+Search space: \texttt{num\_leaves}, \texttt{learning\_rate}, \texttt{min\_child\_samples}, \texttt{feature\_fraction}, \texttt{bagging\_fraction}, \texttt{bag\_freq}, \texttt{reg\_alpha}, \texttt{reg\_lambda}.
+
+Best parameters saved to \texttt{artifacts/hyperparams.json}; \texttt{run\_training.py} loads them automatically. Example lunch h1 trial (fast subsample): val MAE 66.85 with \texttt{num\_leaves=95}, \texttt{learning\_rate=0.03}, \texttt{min\_child\_samples=20}.
+
+%==============================================================================
+\section{Dashboard Inference}
+%==============================================================================
+
+The function \texttt{forecast\_7d(canteen\_id, meal\_type, anchor\_date)} returns seven rows:
+
+\begin{table}[H]
+\centering
+\caption{Forecast output columns}
+\begin{tabular}{ll}
+\toprule
+\textbf{Column} & \textbf{Staff interpretation} \\
+\midrule
+\texttt{forecast\_date} & Day being predicted \\
+\texttt{horizon} & Days ahead (1--7) \\
+\texttt{q50} & Expected meals to prepare \\
+\texttt{q90} & Safety buffer (``cook at least this many'') \\
+\texttt{q10} & Lower bound (light day) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Inference applies, in order: raw LightGBM prediction $\rightarrow$ conformal calibration $\rightarrow$ post-corrections $\rightarrow$ quantile ordering ($\text{Q10} \leq \text{Q50} \leq \text{Q90}$).
+
+%==============================================================================
+\section{Operational Workflow}
+%==============================================================================
+
+Recommended execution order for reproducibility:
+
+\begin{enumerate}
+  \item \texttt{python run\_tune.py} \hfill (optional, per meal)
+  \item \texttt{python run\_training.py} \hfill (train 63 models)
+  \item \texttt{python run\_fit\_calibration.py} \hfill (Q10/Q90 shifts)
+  \item \texttt{python run\_fit\_corrections.py} \hfill (holiday/wilaya/h7)
+  \item \texttt{python run\_baseline\_comparison.py} \hfill (ML vs baselines)
+  \item \texttt{python run\_interval\_evaluation.py} \hfill (coverage report)
+  \item \texttt{python run\_analyze\_lunch.py} \hfill (segment diagnostics)
+\end{enumerate}
+
+Or use \texttt{python run\_apply\_fixes.py} after training to fit corrections and re-evaluate in one step.
+
+%==============================================================================
+\section{Limitations and Future Work}
+%==============================================================================
+
+\begin{itemize}
+  \item \textbf{Holiday rows} remain difficult; test holiday demand exceeds training floors in some periods.
+  \item \textbf{Regime shift} between validation and test inflates lunch/dinner MAE despite lower volume.
+  \item \textbf{Breakfast zeros} ($\sim$32\%): report hurdle metrics (F1 on open/closed, MAE on open days only) via \texttt{run\_breakfast\_hurdle.py}; full two-part model is future work.
+  \item \textbf{Menu popularity} removed from production after null A/B result (documented above).
+  \item \textbf{Per-canteen models} were rejected (sparse series); wilaya-level bias is a lightweight compromise.
+  \item \textbf{Retrain} after tuning with full data (not \texttt{--fast}) for production deployment.
+\end{itemize}
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+
+We built a complete IntelliCanteen forecasting pipeline: global LightGBM quantile models per meal and horizon, rigorous time-based evaluation, strong gains over rolling-mean baselines, conformal interval calibration for operational Q90 safety targets, and post-hoc corrections for holidays, wilayas, and long horizons. The system produces dashboard-ready 7-day forecasts with interpretable uncertainty. Reported test performance (lunch Q50 MAE $\approx 85$--101 meals across horizons; $\approx$91\% Q90 safety after calibration) supports a demonstrable prototype, with clear paths for holiday handling and recency-weighted retraining to close remaining gaps.
+
+%==============================================================================
+\appendix
+\section{Modeling Decisions Summary}
+%==============================================================================
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{4.5cm}p{8.5cm}}
+\toprule
+\textbf{Decision} & \textbf{Outcome} \\
+\midrule
+Per meal vs one model & 3 models (breakfast/lunch/dinner) \\
+Per canteen vs global & Global + \texttt{canteen\_id} categorical \\
+7 direct vs recursive & 7 direct horizon models per meal \\
+Uncertainty & Quantile LightGBM + conformal calibration \\
+Menu popularity & Implemented; small MAE impact \\
+Evaluation split & Time-based; no row shuffle \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Key Artifacts}
+
+\begin{itemize}
+  \item \texttt{artifacts/reports/training\_report.json} --- per-meal, horizon, quantile MAE
+  \item \texttt{artifacts/reports/baseline\_comparison.json} --- ML vs baselines
+  \item \texttt{artifacts/reports/interval\_evaluation\_test\_calibrated.json} --- coverage metrics
+  \item \texttt{artifacts/reports/lunch\_investigation.json} --- segment analysis
+  \item \texttt{artifacts/reports/tuning\_report.json} --- hyperparameter search results
+\end{itemize}
+
+\end{document}

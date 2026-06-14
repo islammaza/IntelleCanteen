@@ -1,0 +1,15 @@
+column,missing_count,missing_pct
+temperature_2m_max,0,0.0
+temperature_2m_min,0,0.0
+temperature_2m_mean,0,0.0
+precipitation_sum,0,0.0
+humidity_2m,0,0.0
+windspeed_10m_max,0,0.0
+sunshine_duration,0,0.0
+weather_condition,0,0.0
+climate_zone,0,0.0
+is_clear,0,0.0
+is_cloudy,0,0.0
+is_rainy,0,0.0
+is_snowing,0,0.0
+is_thunderstorm,0,0.0

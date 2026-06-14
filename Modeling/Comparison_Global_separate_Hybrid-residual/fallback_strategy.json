@@ -1,0 +1,7 @@
+{
+  "primary_model": "Use the selected hybrid residual model when lag_7d is available.",
+  "fallback_1": "If lag_7d is missing but direct model features exist, use the best direct model from the global or separate meal-type approach.",
+  "fallback_2": "If direct model inputs are incomplete but demand history exists, use rolling_7_mean or canteen-meal historical median.",
+  "fallback_3": "If the canteen is new with no history, use meal-type and region-level historical average.",
+  "notes": "The production service should log fallback usage so missing-history cases can be monitored and improved."
+}

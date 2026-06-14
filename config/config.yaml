@@ -1,0 +1,184 @@
+# Configuration for IntelliCanteen
+
+data:
+  # Raw data directory
+  raw_dir: "data/raw"
+
+  # Processed data directory
+  processed_dir: "data/processed"
+
+  # Models directory
+  models_dir: "data/models"
+
+  # Input file names
+  stats_file: "Statistics_per_day_type_client_20260410_anonymized.xlsx"
+  menu_file: "Menu_20260411_anonymized.xlsx"
+  special_days_file: "special_days.csv"
+
+  # Date ranges for train/val/test splits
+  date_ranges:
+    train:
+      start: "2023-12-12"
+      end: "2025-09-30"
+    validation:
+      start: "2025-10-01"
+      end: "2025-12-31"
+    test:
+      start: "2026-01-01"
+      end: "2026-04-10"
+
+# Model configuration
+model:
+  type: "lightgbm"
+
+  # Feature engineering
+  features:
+    include_weather: true
+    include_calendar: true
+    include_menu_info: true
+    include_lag_features: true
+    include_rolling_features: true
+
+  # Hyperparameters
+  hyperparameters:
+    # Core parameters
+    objective: "regression"
+    metric: "mae"
+    boosting_type: "gbdt"
+
+    # Tree parameters
+    num_leaves: 63
+    max_depth: -1
+    min_child_samples: 80
+
+    # Learning parameters
+    learning_rate: 0.05
+    num_boost_round: 2000
+    early_stopping_rounds: 100
+
+    # Regularization
+    lambda_l1: 0.0
+    lambda_l2: 0.0
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+
+    # Other
+    verbose: -1
+    random_state: 42
+    n_jobs: -1
+
+# Forecast configuration
+forecast:
+  # Number of days to forecast
+  horizon: 7
+
+  # Quantiles for prediction intervals
+  quantiles:
+    - 0.10 # 10th percentile (optimistic)
+    - 0.50 # Median (point forecast)
+    - 0.90 # 90th percentile (pessimistic)
+
+  # Calibration method for intervals
+  calibration:
+    method: "conformal" # or "quantile_regression"
+    target_coverage: 0.90
+
+# API configuration
+api:
+  # Server settings
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  reload: false
+
+  # Weather API
+  weather:
+    provider: "openmeteo"
+    url: "https://archive-api.open-meteo.com/v1/archive"
+    timeout: 30
+    cache_dir: "cache/weather"
+
+  # Rate limiting
+  rate_limit:
+    enabled: true
+    requests_per_hour: 100
+
+  # CORS
+  cors:
+    enabled: true
+    origins:
+      - "https://intellicanteen.vercel.app"
+      - "http://localhost:3000"
+
+# Logging configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+
+  # Log file
+  file: "logs/intellicanteen.log"
+
+  # Console output
+  console: true
+
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # File rotation
+  rotation:
+    enabled: true
+    max_bytes: 10485760 # 10MB
+    backup_count: 5
+
+# Monitoring and alerts
+monitoring:
+  # Performance monitoring
+  performance:
+    track_latency: true
+    track_memory: true
+    track_predictions: true
+
+  # Alerts
+  alerts:
+    enabled: false
+    email: "admin@intellicanteen.com"
+    thresholds:
+      mae_increase: 0.15 # 15% increase
+      coverage_decrease: 0.05 # 5% decrease
+
+# Feature engineering
+features:
+  # Lag features to create
+  lags: [1, 7, 14, 28, 30]
+
+  # Rolling window features
+  rolling_windows:
+    - window: 7
+      agg: ["mean", "std", "max", "min"]
+    - window: 14
+      agg: ["mean", "std"]
+    - window: 30
+      agg: ["mean", "std"]
+
+  # Calendar features
+  calendar:
+    include_holiday: true
+    include_weekday: true
+    include_season: true
+
+# Database configuration (optional)
+database:
+  enabled: false
+  type: "postgresql" # postgresql, mysql, sqlite
+  host: "localhost"
+  port: 5432
+  database: "intellicanteen"
+  user: "postgres"
+  password: "${DATABASE_PASSWORD}" # Use environment variable
+
+# Development settings
+development:
+  debug: false
+  seed: 42
+  cache_enabled: true

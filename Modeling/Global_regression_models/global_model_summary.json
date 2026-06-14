@@ -1,0 +1,64 @@
+{
+  "notebook": "05_global_regression_model.ipynb",
+  "target_col": "target_count",
+  "date_col": "date",
+  "main_baseline": "baseline_lag_7d",
+  "train_shape": [
+    506547,
+    304
+  ],
+  "validation_shape": [
+    115236,
+    304
+  ],
+  "test_shape": [
+    128934,
+    304
+  ],
+  "number_of_tree_features": 274,
+  "number_of_linear_features": 252,
+  "models_attempted": [
+    "catboost_global",
+    "lightgbm_global",
+    "xgboost_global",
+    "random_forest_global",
+    "hist_gb_global",
+    "random_forest_global_fast",
+    "random_forest_global_fast",
+    "hist_gb_global",
+    "ridge_global"
+  ],
+  "models_successfully_trained_or_loaded": [
+    "catboost_global",
+    "lightgbm_global",
+    "xgboost_global",
+    "random_forest_global_fast",
+    "hist_gb_global",
+    "ridge_global"
+  ],
+  "best_model_by_validation_mae": "catboost_global",
+  "best_validation_mae": 36.604430846799644,
+  "best_test_mae": 46.689497355241826,
+  "lag7_baseline_validation_mae": 54.25602585867887,
+  "lag7_baseline_test_mae": 93.24984981654514,
+  "validation_improvement_over_baseline": 17.651595011879223,
+  "validation_improvement_percent": 32.5338886004229,
+  "test_improvement_over_baseline": 46.56035246130331,
+  "test_improvement_percent": 49.93075329655083,
+  "saved_model_path": "outputs\\global_regression_model\\models\\catboost_global.cbm",
+  "saved_prediction_paths": {
+    "validation": "outputs\\global_regression_model\\predictions\\catboost_global_validation_predictions.csv",
+    "test": "outputs\\global_regression_model\\predictions\\catboost_global_test_predictions.csv"
+  },
+  "saved_report_paths": {
+    "global_model_results": "outputs\\global_regression_model\\reports\\global_model_results.csv",
+    "global_model_validation_ranking": "outputs\\global_regression_model\\reports\\global_model_validation_ranking.csv",
+    "global_model_test_ranking": "outputs\\global_regression_model\\reports\\global_model_test_ranking.csv",
+    "baseline_reference": "outputs\\global_regression_model\\reports\\baseline_lag7_reference.csv",
+    "meal_type_results": "outputs\\global_regression_model\\reports\\global_model_results_by_meal_type.csv",
+    "fair_comparison": "outputs\\global_regression_model\\reports\\best_global_vs_lag7_fair_comparison.csv",
+    "feature_importance": "outputs\\global_regression_model\\reports\\best_global_model_feature_importance.csv",
+    "by_canteen_validation": "outputs\\global_regression_model\\reports\\best_global_model_by_canteen_validation.csv",
+    "by_canteen_test": "outputs\\global_regression_model\\reports\\best_global_model_by_canteen_test.csv"
+  }
+}

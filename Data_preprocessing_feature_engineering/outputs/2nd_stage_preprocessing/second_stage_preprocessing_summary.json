@@ -1,0 +1,33 @@
+{
+  "input_path": "outputs\\preprocessing\\intelli_canteen_model_base_no_lags.csv",
+  "input_shape": [
+    750717,
+    95
+  ],
+  "audit_shape": [
+    750717,
+    95
+  ],
+  "full_clean_shape": [
+    750717,
+    264
+  ],
+  "feature_engineering_input_shape": [
+    750717,
+    240
+  ],
+  "date_range": [
+    "2023-12-12 00:00:00",
+    "2026-04-10 00:00:00"
+  ],
+  "n_canteens": 534,
+  "meal_types": [
+    "breakfast",
+    "dinner",
+    "lunch"
+  ],
+  "n_clean_menu_features": 176,
+  "raw_menu_columns_dropped_from_model_base": 24,
+  "columns_to_exclude_if_present": [],
+  "warnings": []
+}

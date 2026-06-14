@@ -1,0 +1,323 @@
+{
+  "test_start": "2026-01-01",
+  "baselines": [
+    "lag_7d",
+    "rolling_mean_7d"
+  ],
+  "meals": {
+    "breakfast": {
+      "h1": {
+        "horizon": 1,
+        "n_rows": 29652,
+        "n_rows_dropped_missing_baseline": 6414,
+        "ml_q50_mae": 23.5758,
+        "lag_7d_mae": 61.5919,
+        "rolling_mean_7d_mae": 46.9637,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 46.9637,
+        "ml_minus_best_baseline": -23.388,
+        "ml_improvement_vs_best": 23.388,
+        "verdict": "ML improves by 23.39 meals vs best baseline"
+      },
+      "h2": {
+        "horizon": 2,
+        "n_rows": 28850,
+        "n_rows_dropped_missing_baseline": 5834,
+        "ml_q50_mae": 27.1762,
+        "lag_7d_mae": 74.793,
+        "rolling_mean_7d_mae": 51.3572,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 51.3572,
+        "ml_minus_best_baseline": -24.181,
+        "ml_improvement_vs_best": 24.181,
+        "verdict": "ML improves by 24.18 meals vs best baseline"
+      },
+      "h3": {
+        "horizon": 3,
+        "n_rows": 28294,
+        "n_rows_dropped_missing_baseline": 5378,
+        "ml_q50_mae": 27.7264,
+        "lag_7d_mae": 83.8274,
+        "rolling_mean_7d_mae": 56.0948,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 56.0948,
+        "ml_minus_best_baseline": -28.3684,
+        "ml_improvement_vs_best": 28.3684,
+        "verdict": "ML improves by 28.37 meals vs best baseline"
+      },
+      "h4": {
+        "horizon": 4,
+        "n_rows": 27982,
+        "n_rows_dropped_missing_baseline": 4704,
+        "ml_q50_mae": 28.139,
+        "lag_7d_mae": 86.0593,
+        "rolling_mean_7d_mae": 59.1803,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 59.1803,
+        "ml_minus_best_baseline": -31.0413,
+        "ml_improvement_vs_best": 31.0413,
+        "verdict": "ML improves by 31.04 meals vs best baseline"
+      },
+      "h5": {
+        "horizon": 5,
+        "n_rows": 27494,
+        "n_rows_dropped_missing_baseline": 4247,
+        "ml_q50_mae": 27.005,
+        "lag_7d_mae": 83.7544,
+        "rolling_mean_7d_mae": 62.3705,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 62.3705,
+        "ml_minus_best_baseline": -35.3654,
+        "ml_improvement_vs_best": 35.3654,
+        "verdict": "ML improves by 35.37 meals vs best baseline"
+      },
+      "h6": {
+        "horizon": 6,
+        "n_rows": 27358,
+        "n_rows_dropped_missing_baseline": 3922,
+        "ml_q50_mae": 26.1297,
+        "lag_7d_mae": 77.6659,
+        "rolling_mean_7d_mae": 65.1145,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 65.1145,
+        "ml_minus_best_baseline": -38.9849,
+        "ml_improvement_vs_best": 38.9849,
+        "verdict": "ML improves by 38.98 meals vs best baseline"
+      },
+      "h7": {
+        "horizon": 7,
+        "n_rows": 27317,
+        "n_rows_dropped_missing_baseline": 3628,
+        "ml_q50_mae": 26.1118,
+        "lag_7d_mae": 75.6213,
+        "rolling_mean_7d_mae": 68.6988,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 68.6988,
+        "ml_minus_best_baseline": -42.587,
+        "ml_improvement_vs_best": 42.587,
+        "verdict": "ML improves by 42.59 meals vs best baseline"
+      }
+    },
+    "lunch": {
+      "h1": {
+        "horizon": 1,
+        "n_rows": 29652,
+        "n_rows_dropped_missing_baseline": 6414,
+        "ml_q50_mae": 85.0879,
+        "lag_7d_mae": 160.1133,
+        "rolling_mean_7d_mae": 130.9216,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 130.9216,
+        "ml_minus_best_baseline": -45.8338,
+        "ml_improvement_vs_best": 45.8338,
+        "verdict": "ML improves by 45.83 meals vs best baseline"
+      },
+      "h2": {
+        "horizon": 2,
+        "n_rows": 28850,
+        "n_rows_dropped_missing_baseline": 5834,
+        "ml_q50_mae": 91.8582,
+        "lag_7d_mae": 199.6971,
+        "rolling_mean_7d_mae": 138.7997,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 138.7997,
+        "ml_minus_best_baseline": -46.9416,
+        "ml_improvement_vs_best": 46.9416,
+        "verdict": "ML improves by 46.94 meals vs best baseline"
+      },
+      "h3": {
+        "horizon": 3,
+        "n_rows": 28294,
+        "n_rows_dropped_missing_baseline": 5378,
+        "ml_q50_mae": 92.7336,
+        "lag_7d_mae": 226.4177,
+        "rolling_mean_7d_mae": 144.454,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 144.454,
+        "ml_minus_best_baseline": -51.7204,
+        "ml_improvement_vs_best": 51.7204,
+        "verdict": "ML improves by 51.72 meals vs best baseline"
+      },
+      "h4": {
+        "horizon": 4,
+        "n_rows": 27982,
+        "n_rows_dropped_missing_baseline": 4704,
+        "ml_q50_mae": 92.6176,
+        "lag_7d_mae": 226.7934,
+        "rolling_mean_7d_mae": 149.3045,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 149.3045,
+        "ml_minus_best_baseline": -56.6869,
+        "ml_improvement_vs_best": 56.6869,
+        "verdict": "ML improves by 56.69 meals vs best baseline"
+      },
+      "h5": {
+        "horizon": 5,
+        "n_rows": 27494,
+        "n_rows_dropped_missing_baseline": 4247,
+        "ml_q50_mae": 91.8886,
+        "lag_7d_mae": 204.4183,
+        "rolling_mean_7d_mae": 153.1909,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 153.1909,
+        "ml_minus_best_baseline": -61.3023,
+        "ml_improvement_vs_best": 61.3023,
+        "verdict": "ML improves by 61.30 meals vs best baseline"
+      },
+      "h6": {
+        "horizon": 6,
+        "n_rows": 27358,
+        "n_rows_dropped_missing_baseline": 3922,
+        "ml_q50_mae": 90.9766,
+        "lag_7d_mae": 175.3018,
+        "rolling_mean_7d_mae": 159.0056,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 159.0056,
+        "ml_minus_best_baseline": -68.029,
+        "ml_improvement_vs_best": 68.029,
+        "verdict": "ML improves by 68.03 meals vs best baseline"
+      },
+      "h7": {
+        "horizon": 7,
+        "n_rows": 27317,
+        "n_rows_dropped_missing_baseline": 3628,
+        "ml_q50_mae": 99.9331,
+        "lag_7d_mae": 160.2284,
+        "rolling_mean_7d_mae": 164.6493,
+        "best_baseline": "lag_7d",
+        "best_baseline_mae": 160.2284,
+        "ml_minus_best_baseline": -60.2952,
+        "ml_improvement_vs_best": 60.2952,
+        "verdict": "ML improves by 60.30 meals vs best baseline"
+      }
+    },
+    "dinner": {
+      "h1": {
+        "horizon": 1,
+        "n_rows": 29652,
+        "n_rows_dropped_missing_baseline": 6414,
+        "ml_q50_mae": 69.533,
+        "lag_7d_mae": 149.3463,
+        "rolling_mean_7d_mae": 122.4046,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 122.4046,
+        "ml_minus_best_baseline": -52.8716,
+        "ml_improvement_vs_best": 52.8716,
+        "verdict": "ML improves by 52.87 meals vs best baseline"
+      },
+      "h2": {
+        "horizon": 2,
+        "n_rows": 28850,
+        "n_rows_dropped_missing_baseline": 5834,
+        "ml_q50_mae": 81.8938,
+        "lag_7d_mae": 192.8287,
+        "rolling_mean_7d_mae": 132.3533,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 132.3533,
+        "ml_minus_best_baseline": -50.4595,
+        "ml_improvement_vs_best": 50.4595,
+        "verdict": "ML improves by 50.46 meals vs best baseline"
+      },
+      "h3": {
+        "horizon": 3,
+        "n_rows": 28294,
+        "n_rows_dropped_missing_baseline": 5378,
+        "ml_q50_mae": 79.8688,
+        "lag_7d_mae": 221.8979,
+        "rolling_mean_7d_mae": 140.4745,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 140.4745,
+        "ml_minus_best_baseline": -60.6057,
+        "ml_improvement_vs_best": 60.6057,
+        "verdict": "ML improves by 60.61 meals vs best baseline"
+      },
+      "h4": {
+        "horizon": 4,
+        "n_rows": 27982,
+        "n_rows_dropped_missing_baseline": 4704,
+        "ml_q50_mae": 79.5533,
+        "lag_7d_mae": 224.7765,
+        "rolling_mean_7d_mae": 145.1342,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 145.1342,
+        "ml_minus_best_baseline": -65.581,
+        "ml_improvement_vs_best": 65.581,
+        "verdict": "ML improves by 65.58 meals vs best baseline"
+      },
+      "h5": {
+        "horizon": 5,
+        "n_rows": 27494,
+        "n_rows_dropped_missing_baseline": 4247,
+        "ml_q50_mae": 76.369,
+        "lag_7d_mae": 208.7263,
+        "rolling_mean_7d_mae": 150.3158,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 150.3158,
+        "ml_minus_best_baseline": -73.9468,
+        "ml_improvement_vs_best": 73.9468,
+        "verdict": "ML improves by 73.95 meals vs best baseline"
+      },
+      "h6": {
+        "horizon": 6,
+        "n_rows": 27358,
+        "n_rows_dropped_missing_baseline": 3922,
+        "ml_q50_mae": 76.7758,
+        "lag_7d_mae": 180.3872,
+        "rolling_mean_7d_mae": 155.0271,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 155.0271,
+        "ml_minus_best_baseline": -78.2513,
+        "ml_improvement_vs_best": 78.2513,
+        "verdict": "ML improves by 78.25 meals vs best baseline"
+      },
+      "h7": {
+        "horizon": 7,
+        "n_rows": 27317,
+        "n_rows_dropped_missing_baseline": 3628,
+        "ml_q50_mae": 78.0695,
+        "lag_7d_mae": 161.3009,
+        "rolling_mean_7d_mae": 159.0033,
+        "best_baseline": "rolling_mean_7d",
+        "best_baseline_mae": 159.0033,
+        "ml_minus_best_baseline": -80.9339,
+        "ml_improvement_vs_best": 80.9339,
+        "verdict": "ML improves by 80.93 meals vs best baseline"
+      }
+    }
+  },
+  "summary": [
+    {
+      "meal": "breakfast",
+      "h1_ml_mae": 23.5758,
+      "h1_best_baseline": "rolling_mean_7d",
+      "h1_best_baseline_mae": 46.9637,
+      "h1_ml_improvement": 23.388,
+      "h1_verdict": "ML improves by 23.39 meals vs best baseline",
+      "mean_ml_mae_h1_h7": 26.552,
+      "mean_best_baseline_mae_h1_h7": 58.54,
+      "mean_ml_improvement_h1_h7": 31.988
+    },
+    {
+      "meal": "lunch",
+      "h1_ml_mae": 85.0879,
+      "h1_best_baseline": "rolling_mean_7d",
+      "h1_best_baseline_mae": 130.9216,
+      "h1_ml_improvement": 45.8338,
+      "h1_verdict": "ML improves by 45.83 meals vs best baseline",
+      "mean_ml_mae_h1_h7": 92.1565,
+      "mean_best_baseline_mae_h1_h7": 147.9864,
+      "mean_ml_improvement_h1_h7": 55.8299
+    },
+    {
+      "meal": "dinner",
+      "h1_ml_mae": 69.533,
+      "h1_best_baseline": "rolling_mean_7d",
+      "h1_best_baseline_mae": 122.4046,
+      "h1_ml_improvement": 52.8716,
+      "h1_verdict": "ML improves by 52.87 meals vs best baseline",
+      "mean_ml_mae_h1_h7": 77.4376,
+      "mean_best_baseline_mae_h1_h7": 143.5304,
+      "mean_ml_improvement_h1_h7": 66.0928
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+approach,model_name,validation_MAE,test_MAE,test_minus_validation_MAE,diagnosis,train_MAE
+Global direct model,catboost_global,36.604430846799644,46.689497355241826,10.085066508442182,possible temporal generalization gap,
+Separate meal-type direct models,lightgbm_separate_meal,36.59383676645603,44.66757436753685,8.073737601080822,stable from validation-test view,
+Hybrid residual model,lightgbm_residual,33.710776199992374,42.67068375663886,8.959907556646485,stable from validation-test view,
+Hybrid residual model detailed,catboost_residual,33.908114643193635,44.935208379234936,,possible temporal generalization gap,31.651063830119668
+Hybrid residual model detailed,lightgbm_residual,33.710776199992374,42.67068375663886,,stable,30.05270719165687
+Hybrid residual model detailed,xgboost_residual,36.85544561190369,41.89314340637794,,stable,30.40009820533027
+Hybrid residual model detailed,hist_gb_residual,35.403638448656984,44.15846631018548,,stable,34.42239392208473
+Hybrid residual model detailed,ridge_residual,54.531768766382186,60.48787616454568,,possible underfitting,51.05510662638585

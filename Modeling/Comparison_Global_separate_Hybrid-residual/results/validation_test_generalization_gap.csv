@@ -1,0 +1,4 @@
+approach,best_model,validation_MAE,test_MAE,test_minus_validation_MAE,relative_gap_percent
+Global direct model,catboost_global,36.604430846799644,46.689497355241826,10.085066508442182,27.551491104044658
+Separate meal-type direct models,lightgbm_separate_meal,36.59383676645603,44.66757436753685,8.073737601080822,22.0631076555538
+Hybrid residual model,lightgbm_residual,33.710776199992374,42.67068375663886,8.959907556646485,26.578763726741215

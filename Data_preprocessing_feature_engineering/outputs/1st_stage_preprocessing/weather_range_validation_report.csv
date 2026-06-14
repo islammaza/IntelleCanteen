@@ -1,0 +1,8 @@
+check,n_bad,pct_bad
+temp min <= mean,0,0.0
+temp mean <= max,0,0.0
+temp min <= max,0,0.0
+precipitation >= 0,0,0.0
+humidity between 0 and 100,0,0.0
+windspeed_10m_max >= 0,0,0.0
+sunshine_duration >= 0,0,0.0

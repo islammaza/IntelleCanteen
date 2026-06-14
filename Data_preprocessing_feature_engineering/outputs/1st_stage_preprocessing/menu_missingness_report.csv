@@ -1,0 +1,9 @@
+category,raw_items_col,count_col,raw_missing_pct,raw_missing_and_count_eq0,raw_missing_and_count_gt0,raw_present_and_count_eq0
+soup,soup_items_ar,n_soup_items,85.97647315832731,645440,0,0
+spread,spread_items_ar,n_spread_items,85.9383762456425,645154,0,0
+side_dish,side_dish_items_ar,n_side_dish_items,56.43111851736406,423638,0,0
+main_dish,main_dish_items_ar,n_main_dish_items,55.91374645838578,419754,0,0
+protein,protein_items_ar,n_protein_items,50.33547928180659,377877,0,0
+bread,bread_items_ar,n_bread_items,49.241991322961916,369668,0,0
+dessert,dessert_items_ar,n_dessert_items,38.46909021641977,288794,0,0
+drink,drink_items_ar,n_drink_items,32.98966188323963,247659,0,0

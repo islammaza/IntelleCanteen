@@ -1,0 +1,7 @@
+column,comparison,mismatch_count,mismatch_pct
+day_of_week,0-6 assumed (Mon=0),0,0.0
+day_of_week_name,lowercased day name,0,0.0
+is_weekend,0/1 weekend,0,0.0
+day_of_year,numeric compare,0,0.0
+month,numeric compare,0,0.0
+quarter,numeric compare,0,0.0

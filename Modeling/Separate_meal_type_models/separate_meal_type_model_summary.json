@@ -1,0 +1,141 @@
+{
+  "notebook": "06_separate_meal_type_models.ipynb",
+  "target_col": "target_count",
+  "approach_name": "separate_meal_type_models",
+  "train_shape": [
+    506547,
+    304
+  ],
+  "validation_shape": [
+    115236,
+    304
+  ],
+  "test_shape": [
+    128934,
+    304
+  ],
+  "meal_types": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "feature_counts": {
+    "tree": 272,
+    "linear": 251
+  },
+  "models_attempted": [
+    "catboost_breakfast",
+    "lightgbm_breakfast",
+    "xgboost_breakfast",
+    "hist_gb_breakfast",
+    "ridge_breakfast",
+    "catboost_lunch",
+    "lightgbm_lunch",
+    "xgboost_lunch",
+    "hist_gb_lunch",
+    "ridge_lunch",
+    "catboost_dinner",
+    "lightgbm_dinner",
+    "xgboost_dinner",
+    "hist_gb_dinner",
+    "ridge_dinner"
+  ],
+  "models_succeeded": [
+    "catboost_breakfast",
+    "lightgbm_breakfast",
+    "xgboost_breakfast",
+    "hist_gb_breakfast",
+    "ridge_breakfast",
+    "catboost_lunch",
+    "lightgbm_lunch",
+    "xgboost_lunch",
+    "hist_gb_lunch",
+    "ridge_lunch",
+    "catboost_dinner",
+    "lightgbm_dinner",
+    "xgboost_dinner",
+    "hist_gb_dinner",
+    "ridge_dinner"
+  ],
+  "best_model_by_validation_mae": "lightgbm_separate_meal",
+  "best_algorithm_by_validation_mae": "lightgbm",
+  "best_validation_mae": 36.59383676645603,
+  "best_test_mae": 44.66757436753685,
+  "lag7_baseline_validation_mae": 54.25602585867887,
+  "lag7_baseline_test_mae": 93.24984981654514,
+  "validation_improvement_over_baseline": 17.66218909222284,
+  "validation_improvement_percent": 32.55341469024601,
+  "test_improvement_over_baseline": 48.582275449008286,
+  "test_improvement_percent": 52.09903881302383,
+  "comparison_with_global_approach": [
+    {
+      "approach": "global_model",
+      "best_model": "catboost_global",
+      "validation_MAE": 36.604430846799644,
+      "test_MAE": 46.689497355241826,
+      "validation_improvement_over_lag7": 17.651595011879223,
+      "test_improvement_over_lag7": 46.56035246130331
+    },
+    {
+      "approach": "separate_meal_type_models",
+      "best_model": "lightgbm_separate_meal",
+      "validation_MAE": 36.59383676645603,
+      "test_MAE": 44.66757436753685,
+      "validation_improvement_over_lag7": 17.66218909222284,
+      "test_improvement_over_lag7": 48.582275449008286
+    }
+  ],
+  "saved_model_paths": {
+    "catboost_breakfast": "outputs\\separate_meal_type_models\\models\\catboost_breakfast.cbm",
+    "lightgbm_breakfast": "outputs\\separate_meal_type_models\\models\\lightgbm_breakfast.joblib",
+    "xgboost_breakfast": "outputs\\separate_meal_type_models\\models\\xgboost_breakfast.joblib",
+    "hist_gb_breakfast": "outputs\\separate_meal_type_models\\models\\hist_gb_breakfast.joblib",
+    "ridge_breakfast": "outputs\\separate_meal_type_models\\models\\ridge_breakfast.joblib",
+    "catboost_lunch": "outputs\\separate_meal_type_models\\models\\catboost_lunch.cbm",
+    "lightgbm_lunch": "outputs\\separate_meal_type_models\\models\\lightgbm_lunch.joblib",
+    "xgboost_lunch": "outputs\\separate_meal_type_models\\models\\xgboost_lunch.joblib",
+    "hist_gb_lunch": "outputs\\separate_meal_type_models\\models\\hist_gb_lunch.joblib",
+    "ridge_lunch": "outputs\\separate_meal_type_models\\models\\ridge_lunch.joblib",
+    "catboost_dinner": "outputs\\separate_meal_type_models\\models\\catboost_dinner.cbm",
+    "lightgbm_dinner": "outputs\\separate_meal_type_models\\models\\lightgbm_dinner.joblib",
+    "xgboost_dinner": "outputs\\separate_meal_type_models\\models\\xgboost_dinner.joblib",
+    "hist_gb_dinner": "outputs\\separate_meal_type_models\\models\\hist_gb_dinner.joblib",
+    "ridge_dinner": "outputs\\separate_meal_type_models\\models\\ridge_dinner.joblib"
+  },
+  "saved_prediction_paths": {
+    "catboost": {
+      "validation": "outputs\\separate_meal_type_models\\predictions\\catboost_separate_meal_validation_predictions.csv",
+      "test": "outputs\\separate_meal_type_models\\predictions\\catboost_separate_meal_test_predictions.csv"
+    },
+    "lightgbm": {
+      "validation": "outputs\\separate_meal_type_models\\predictions\\lightgbm_separate_meal_validation_predictions.csv",
+      "test": "outputs\\separate_meal_type_models\\predictions\\lightgbm_separate_meal_test_predictions.csv"
+    },
+    "xgboost": {
+      "validation": "outputs\\separate_meal_type_models\\predictions\\xgboost_separate_meal_validation_predictions.csv",
+      "test": "outputs\\separate_meal_type_models\\predictions\\xgboost_separate_meal_test_predictions.csv"
+    },
+    "hist_gb": {
+      "validation": "outputs\\separate_meal_type_models\\predictions\\hist_gb_separate_meal_validation_predictions.csv",
+      "test": "outputs\\separate_meal_type_models\\predictions\\hist_gb_separate_meal_test_predictions.csv"
+    },
+    "ridge": {
+      "validation": "outputs\\separate_meal_type_models\\predictions\\ridge_separate_meal_validation_predictions.csv",
+      "test": "outputs\\separate_meal_type_models\\predictions\\ridge_separate_meal_test_predictions.csv"
+    }
+  },
+  "saved_report_paths": {
+    "model_results": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_model_results.csv",
+    "overall_results": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_overall_results.csv",
+    "validation_ranking": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_validation_ranking.csv",
+    "test_ranking": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_test_ranking.csv",
+    "results_by_meal_type": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_results_by_meal_type.csv",
+    "baseline_comparison": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_vs_lag7_baseline.csv",
+    "baseline_meal_type_comparison": "outputs\\separate_meal_type_models\\reports\\separate_meal_type_vs_lag7_baseline_by_meal_type.csv",
+    "fair_baseline_comparison": "outputs\\separate_meal_type_models\\reports\\best_separate_meal_vs_lag7_fair_comparison.csv",
+    "global_comparison": "outputs\\separate_meal_type_models\\reports\\separate_vs_global_comparison.csv",
+    "feature_importance": "outputs\\separate_meal_type_models\\reports\\best_separate_model_feature_importance.csv",
+    "by_canteen_validation": "outputs\\separate_meal_type_models\\reports\\best_separate_model_by_canteen_validation.csv",
+    "by_canteen_test": "outputs\\separate_meal_type_models\\reports\\best_separate_model_by_canteen_test.csv"
+  }
+}

@@ -1,0 +1,4 @@
+approach,best_model,validation_MAE,test_MAE,validation_improvement_over_lag7,test_improvement_over_lag7
+global_direct,catboost_global,36.604430846799644,46.689497355241826,17.651595011879223,46.56035246130331
+separate_meal_type_direct,lightgbm_separate_meal,36.59383676645603,44.66757436753685,17.66218909222284,48.582275449008286
+hybrid_residual,lightgbm_residual,33.710776199992374,42.67068375663886,20.545249658686494,50.57916605990628

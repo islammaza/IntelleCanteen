@@ -1,0 +1,54 @@
+{
+  "input_path": "data\\model_second_stage_clean.csv",
+  "input_shape": [
+    750717,
+    112
+  ],
+  "clean_base_shape": [
+    750717,
+    113
+  ],
+  "model_base_shape": [
+    750717,
+    95
+  ],
+  "date_range": [
+    "2023-12-12 00:00:00",
+    "2026-04-10 00:00:00"
+  ],
+  "n_canteens": 534,
+  "meal_types": [
+    "breakfast",
+    "dinner",
+    "lunch"
+  ],
+  "target_col": "demand_count",
+  "target_missing_count": 0,
+  "duplicate_key_count": null,
+  "columns_excluded_from_modeling": [
+    "daily_total_count",
+    "source_restaurant_ids",
+    "source_provider_ids",
+    "n_source_restaurant_ids",
+    "n_raw_menu_items",
+    "resto_name"
+  ],
+  "lag_columns_removed_from_model_base": [
+    "lag_14d",
+    "lag_1d",
+    "lag_28d",
+    "lag_30d",
+    "lag_7d",
+    "rolling_max_7d",
+    "rolling_mean_14d",
+    "rolling_mean_30d",
+    "rolling_mean_7d",
+    "rolling_min_7d",
+    "rolling_std_30d",
+    "rolling_std_7d"
+  ],
+  "warnings": [
+    "daily_total_count appears highly dependent on same-day demand; treat as leakage unless known before prediction time.",
+    "resto_name looks redundant with canteen_id; consider excluding it from modeling features."
+  ]
+}

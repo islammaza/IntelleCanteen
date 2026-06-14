@@ -1,0 +1,4 @@
+approach,accuracy_level,interpretability,number_of_models,deployment_complexity,requires_lag7,handles_missing_lag7_directly,main_advantage,main_limitation
+Global direct model,strong,moderate,1,low,False,True,Simple one-model deployment and direct prediction,May miss meal-specific or baseline-correction structure
+Separate meal-type direct models,stronger,moderate,3,moderate,False,True,"Specializes breakfast, lunch, and dinner patterns",More models to maintain and route
+Hybrid residual model,best,high,1,moderate,True,False,Explains prediction as last week plus correction,Needs fallback when lag_7d is unavailable
